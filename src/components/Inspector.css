@@ -1,0 +1,234 @@
+.insp {
+  grid-area: insp;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--rail);
+  box-shadow: inset 1px 0 0 var(--hair);
+  height: 100%;
+  overflow-y: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.insp-card {
+  padding: 12px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.insp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.insp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.insp-eyebrow i {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+.insp-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.insp-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--stone);
+}
+.insp-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.insp-art {
+  margin-top: 10px;
+  padding: 8px 4px 0;
+  border-radius: var(--r-m);
+  background: radial-gradient(120% 80% at 50% 100%, rgba(230, 216, 187, 0.09), transparent 60%), var(--well);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.insp-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.insp-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.insp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--r-m);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.insp-stat > span:first-child {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.insp-stat strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.insp-big {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 24px !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.insp-big .dim {
+  color: inherit;
+}
+.insp-big small {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  letter-spacing: 0;
+}
+.insp-stat-wide {
+  grid-column: span 2;
+}
+.insp-eta {
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+.insp-meter {
+  height: 3px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: rgba(168, 200, 228, 0.12);
+  overflow: hidden;
+}
+.insp-meter span {
+  display: block;
+  height: 100%;
+  background: var(--line-12);
+  transform-origin: left center;
+}
+.insp-meter span.is-bad {
+  background: var(--halt);
+}
+
+/* position on the line */
+.strip {
+  padding: 4px 4px 0;
+}
+.strip-track {
+  position: relative;
+  height: 14px;
+}
+.strip-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(168, 200, 228, 0.14);
+}
+.strip-done {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0.7;
+}
+.strip-stop {
+  position: absolute;
+  top: 3px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--tile);
+  box-shadow: 0 0 0 1.5px var(--ink-2);
+}
+.strip-stop.is-next {
+  box-shadow: 0 0 0 1.5px var(--stone), 0 0 8px var(--stone-line);
+}
+.strip-veh {
+  position: absolute;
+  top: -1px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 5px;
+  background: var(--stone);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.strip-arrow {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 3.5px 0 3.5px 6px;
+  border-color: transparent transparent transparent var(--stone-ink);
+  margin-left: 1px;
+}
+.strip-arrow.back {
+  transform: rotate(180deg);
+  margin-left: -1px;
+}
+.strip-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+.insp-driver {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
+}
+.insp-driver-name {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.insp-driver-name small {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.insp-driver .icon-btn {
+  border-radius: var(--r-s);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.insp-driver .icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

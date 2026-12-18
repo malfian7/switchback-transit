@@ -1,0 +1,112 @@
+.bars {
+  position: relative;
+  padding: 4px 16px 12px;
+}
+.bars svg {
+  display: block;
+  overflow: visible;
+}
+.bars-tip {
+  top: 0;
+  width: 150px;
+}
+
+.hbars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 16px 18px;
+}
+.hbar {
+  display: grid;
+  grid-template-columns: 120px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+}
+.hbar-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hbar-label small {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.hbar-track {
+  position: relative;
+  height: 8px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 4px);
+}
+.hbar-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0.9;
+  transform-origin: left center;
+}
+.hbar-fill.is-low {
+  box-shadow: 0 0 0 1px var(--late), 0 0 10px rgba(244, 162, 76, 0.35);
+}
+.hbar-target {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 1.5px;
+  background: var(--stone);
+}
+.hbar-val {
+  text-align: right;
+  font-size: 12px;
+}
+
+.an-row {
+  margin-top: 8px;
+}
+.hist {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px 16px 16px;
+  height: 230px;
+}
+.hist-col {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 4px;
+  text-align: center;
+}
+.hist-val {
+  font-size: 10px;
+  color: var(--ink-3);
+}
+.hist-track {
+  position: relative;
+}
+.hist-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(127, 211, 195, 0.75), rgba(127, 211, 195, 0.08));
+  transform-origin: bottom center;
+}
+.hist-fill.is-late {
+  background: linear-gradient(180deg, var(--late), rgba(242, 144, 61, 0.15));
+}
+.hist-label {
+  font-size: 10px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.rank {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--tile-hi);
+  font-size: 10px;
+  color: var(--ink-2);
+}

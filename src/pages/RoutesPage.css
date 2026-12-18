@@ -1,0 +1,230 @@
+.route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.route-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--r-l);
+  background: var(--tile);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  text-align: left;
+  overflow: hidden;
+  transition: background-color var(--t-mid) var(--ease-out);
+}
+.route-card:hover {
+  background: var(--tile-up);
+}
+.route-card-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.route-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.route-card-name {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+.route-card-meta {
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.route-shape {
+  width: 100%;
+  height: 70px;
+  margin-top: 6px;
+}
+.rs-dot {
+  transition: cx 1s linear, cy 1s linear;
+}
+
+.route-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.route-detail .grid-kpi {
+  margin: 0;
+}
+.route-lower {
+  margin-top: 0;
+}
+
+/* line diagram */
+.diagram {
+  position: relative;
+  padding: 0 0 10px;
+  overflow: hidden;
+}
+.diagram svg {
+  display: block;
+}
+.diagram-stop {
+  font-size: 10.5px;
+  fill: var(--ink);
+}
+.diagram-km {
+  font-size: 9.5px;
+  fill: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.dg-veh {
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 5px;
+  background: #141b21;
+  box-shadow: 0 0 0 1.5px #edf1f4;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.dg-veh:hover,
+.dg-veh:focus-visible {
+  z-index: 5;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 6px rgba(255, 255, 255, 0.12);
+}
+.dg-taxi {
+  background: #3b3624;
+}
+.dg-train {
+  background: #22314a;
+}
+.dg-tram {
+  background: #34293f;
+}
+.dg-veh.is-late {
+  box-shadow: 0 0 0 1.5px var(--late);
+}
+.dg-veh.is-stopped {
+  background: var(--stone);
+}
+.dg-veh.is-stopped .dg-arrow {
+  border-color: transparent transparent transparent #141b21;
+}
+.dg-arrow {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 3.5px 0 3.5px 6px;
+  border-color: transparent transparent transparent #edf1f4;
+  margin-left: 1px;
+}
+.dg-arrow.back {
+  transform: rotate(180deg);
+  margin-left: -1px;
+}
+.dg-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(16, 22, 28, 0.96);
+  box-shadow: 0 0 0 1px var(--hair-2), 0 10px 24px rgba(0, 0, 0, 0.45);
+  font-size: 11px;
+  white-space: nowrap;
+  text-align: left;
+  pointer-events: none;
+}
+.dg-tip strong {
+  font-weight: 500;
+}
+.dg-tip .dim {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 10px;
+}
+.diagram-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 0 16px;
+  font-size: 10.5px;
+  color: var(--ink-3);
+}
+.diagram-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.diagram-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #141b21;
+  box-shadow: 0 0 0 1.5px #edf1f4;
+}
+.diagram-legend .lg-stop {
+  background: var(--stone);
+}
+
+/* schedule offset bars */
+.offset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 16px 16px;
+}
+.offset-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.offset-row > span:last-child {
+  text-align: right;
+}
+.offset-bar {
+  position: relative;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 4px);
+}
+.offset-mid {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+.offset-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--ink-2);
+  border-radius: 1px;
+}
+.offset-fill.is-late {
+  background: var(--late);
+}
+.route-glow {
+  position: absolute !important;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--stone-soft);
+  box-shadow: inset 0 0 0 1px var(--stone-line);
+}
+.route-card.is-on .route-card-name {
+  color: var(--stone);
+}

@@ -1,0 +1,199 @@
+/* one glass slab along the bottom of the map, split in two */
+.dock {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  height: var(--dock-h);
+  z-index: 6;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  border-radius: var(--r-l);
+  background: rgba(10, 14, 18, 0.8);
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  box-shadow: inset 0 0 0 1px var(--hair-2), inset 0 1px 0 rgba(168, 200, 228, 0.07), 0 -10px 40px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.dock-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 10px;
+  overflow: hidden;
+  min-height: 0;
+}
+.dock-card + .dock-card {
+  box-shadow: inset 1px 0 0 var(--hair-2);
+}
+
+.dock-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+}
+.dock-pm {
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--ink);
+}
+.dock-num {
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.dock-unit {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--ink-2);
+}
+.dock-caption {
+  font-size: 10.5px;
+  color: var(--ink-3);
+  margin-left: 2px;
+}
+
+/* ---- schedule table */
+.sched-table {
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+  margin-right: -8px;
+  padding-right: 8px;
+}
+.sched-row {
+  display: grid;
+  grid-template-columns: minmax(84px, 1.25fr) repeat(5, minmax(0, 1fr));
+  align-items: center;
+  height: 28px;
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+.sched-headrow {
+  height: 22px;
+  color: var(--ink-3);
+  position: sticky;
+  top: 0;
+  background: linear-gradient(rgba(13, 18, 23, 0.98), rgba(13, 18, 23, 0.92));
+  z-index: 1;
+}
+.sched-headrow span:not(:first-child) {
+  text-align: right;
+}
+.sched-plate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+.sched-badge {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tile-hi);
+  box-shadow: inset 0 0 0 1px var(--hair-2);
+  font-size: 8.5px;
+  font-weight: 600;
+}
+.sched-cell {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+  /* the dotted rail between stop reports */
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 4px) left center / calc(100% - 52px) 7px no-repeat;
+}
+.sched-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.sched-cell.is-late .sched-val {
+  color: var(--late);
+}
+
+/* ---- passenger volume */
+.vol-chart {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 30px;
+  gap: 6px;
+  margin-top: 8px;
+}
+.vol-groups {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 26px;
+}
+.vol-group {
+  position: relative;
+  height: 100%;
+}
+.vol-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  transform: translateY(-2px);
+  z-index: 1;
+}
+.vol-label {
+  font-size: 10.5px;
+  color: var(--ink);
+  transform: translateY(-14px);
+}
+.vol-delta {
+  font-size: 9.5px;
+  color: var(--ink-3);
+  transform: translateY(-14px);
+}
+.vol-delta.is-warn {
+  color: var(--late);
+}
+.vol-capline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.75);
+  transform-origin: left center;
+}
+.vol-capline.is-warn {
+  background: var(--late);
+}
+.vol-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.vol-bar {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.03));
+  transform-origin: bottom center;
+}
+.vol-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 18px;
+  font-size: 9.5px;
+  color: var(--ink-3);
+  text-align: right;
+}

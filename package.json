@@ -1,0 +1,27 @@
+{
+  "name": "switchback-transit-ops",
+  "version": "1.0.0",
+  "description": "Switchback \u2014 live transit operations dashboard (React + Vite + MapLibre)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "routes": "node scripts/fetch-routes.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^11.11.17",
+    "lucide-react": "^0.460.0",
+    "maplibre-gl": "^4.7.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18.18"
+  }
+}

@@ -1,0 +1,199 @@
+/*
+  Switchback · Transit operations
+  Feel: a harbour control room at night. Cool slate glass over the bay,
+  limestone highlights (the walls of Kotor's old town) for what is
+  selected, signal colours only when something needs a dispatcher.
+*/
+:root {
+  /* surfaces — one cool slate hue, lightness steps only */
+  --night: #090c0f;
+  --rail: #0e1216;
+  --tile: #131a20;
+  --tile-up: #18212a;
+  --tile-hi: #1f2a34;
+  --well: #0b0f13;
+  --glass: rgba(12, 17, 22, 0.66);
+  --glass-up: rgba(20, 28, 36, 0.78);
+  --alarm-glass: rgba(46, 22, 26, 0.7);
+  --alarm-tile: rgba(92, 34, 40, 0.38);
+
+  /* hairlines, tinted with the slate */
+  --hair: rgba(168, 200, 228, 0.07);
+  --hair-2: rgba(168, 200, 228, 0.12);
+  --hair-3: rgba(168, 200, 228, 0.2);
+
+  /* ink */
+  --ink: #edf1f4;
+  --ink-2: #98a5b1;
+  --ink-3: #64717d;
+  --ink-4: #3a4550;
+
+  /* limestone: selection, primary actions, the one warm note */
+  --stone: #e6d8bb;
+  --stone-ink: #1b1710;
+  --stone-soft: rgba(230, 216, 187, 0.12);
+  --stone-line: rgba(230, 216, 187, 0.42);
+
+  /* signals */
+  --go: #5ad694;
+  --halt: #ff5b61;
+  --late: #f4a24c;
+  --line-12: #7fd3c3;
+  --pin: #7f9dff;
+
+  /* geometry: crisper than before */
+  --r-xs: 5px;
+  --r-s: 7px;
+  --r-m: 9px;
+  --r-l: 12px;
+  --r-xl: 16px;
+
+  /* type */
+  --font-ui: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-num: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-press: 140ms;
+  --t-fast: 180ms;
+  --t-mid: 280ms;
+
+  --rail-w: clamp(290px, 21vw, 340px);
+  --insp-w: clamp(290px, 21vw, 340px);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font: 400 13px/1.45 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11';
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.dim {
+  color: var(--ink-3);
+}
+
+.press {
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+.icon-btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-2);
+}
+.icon-btn::after {
+  /* 44px hit target */
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+.icon-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.arrow-link {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition: transform var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out),
+    background-color var(--t-fast) var(--ease-out);
+}
+.arrow-link:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.07);
+  transform: translate(1px, -1px);
+}
+
+.scroll-y {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* display numerals and titles use the grotesk */
+.status-num,
+.eff-num,
+.dock-num,
+.dock-pm,
+.kpi-num,
+.veh-pop-val,
+.page-title,
+.map-title,
+.drawer-title,
+.stat strong,
+.route-card-name,
+.inc-head h2,
+.insp-big,
+.insp-title {
+  font-family: var(--font-num);
+  font-feature-settings: 'tnum';
+}

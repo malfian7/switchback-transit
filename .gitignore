@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-single/
+
+# env files (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel/
+
+# logs & editor
+npm-debug.log*
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
